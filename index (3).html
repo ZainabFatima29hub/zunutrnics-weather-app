@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Zunutrnics.ai Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,sans-serif;background:linear-gradient(135deg,#020617,#0f172a,#2563eb);color:#fff;height:100vh;display:flex;align-items:center;justify-content:center}
+.screen{width:min(92%,430px);background:rgba(255,255,255,.08);backdrop-filter:blur(18px);padding:32px;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.logo{font-family:"Space Grotesk",sans-serif;font-size:2rem;background:linear-gradient(90deg,#fff,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{opacity:.85;margin:14px 0 24px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+input{width:100%;padding:14px;border:none;border-radius:12px;margin:14px 0}
+#app{display:none}
+.card{margin-top:18px;background:rgba(255,255,255,.08);padding:18px;border-radius:16px}
+.small{opacity:.8}
+</style>
+</head>
+<body>
+<div class="screen" id="landing">
+<div class="logo">Zunutrnics.ai</div>
+<p>AI Powered Weather Platform. Beautiful real-time weather forecasts anywhere.</p>
+<button onclick="start()">Get Started →</button>
+</div>
+
+<div class="screen" id="app">
+<div class="logo">Zunutrnics.ai</div>
+<p class="small">Premium Weather Experience</p>
+<input id="city" placeholder="Enter city name">
+<button onclick="weather()">Search</button>
+<div class="card" id="card" style="display:none">
+<h2 id="loc"></h2>
+<h1 id="temp"></h1>
+<p id="cond"></p>
+<p>💧 <span id="hum"></span></p>
+<p>💨 <span id="wind"></span></p>
+</div>
+</div>
+
+<script>
+const key="08ef03ad54f84f6492a54929261907";
+function start(){
+document.getElementById("landing").style.display="none";
+document.getElementById("app").style.display="block";
+}
+async function weather(){
+let city=document.getElementById("city").value.trim();
+if(!city){alert("Enter a city.");return;}
+let r=await fetch(`https://api.weatherapi.com/v1/current.json?key=${key}&q=${city}&aqi=yes`);
+let d=await r.json();
+if(d.error){alert(d.error.message);return;}
+card.style.display="block";
+loc.innerText=d.location.name+", "+d.location.country;
+temp.innerText=d.current.temp_c+"°C";
+cond.innerText=d.current.condition.text;
+hum.innerText="Humidity: "+d.current.humidity+"%";
+wind.innerText="Wind: "+d.current.wind_kph+" km/h";
+}
+city.addEventListener("keydown",e=>{if(e.key==="Enter")weather();});
+</script>
+</body>
+</html>
